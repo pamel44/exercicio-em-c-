@@ -1,78 +1,182 @@
 #include <stdio.h>
 
-void listarNotas( float notas[], int quantidade);
-float calculaMedia( float notas[], int quantidade);
+void mostrarNotas(int notas[], int quantidade);
+float fazerMedia(int notas[], int quantidade);
+void maiorNota(int notas[], int quantidade);
+void menorNota(int notas[], int quantidade);
+void totalAprovados(int notas[], int quantidade);
+void totalReprovados(int notas[], int quantidade);
+void notasAcimaDaMedia(int notas[], int quantidade);
 
 int main() {
-    int alunos[10]; // Array para armazenar os dados dos alunos
-    float notas[10]; // Array para listar as notas dos alunos
+    int notas[10];
     int quantidade = 0;
     int opcao;
 
     do {
-
-        printf("\n==== Sistema de Notas ====\n");
-        printf("1 - Cadastrar nota!\n");
-        printf("2 - Listar notas!\n");
-        printf("3 - Média das notas!\n");
-        printf("0 - Sair!\n");
-        
-        printf("Opcao: \n");
+        printf("\n===== MENU DE NOTAS =====\n");
+        printf("1 - Cadastrar nota\n");
+        printf("2 - Mostrar todas as notas\n");
+        printf("3 - Mostrar media\n");
+        printf("4 - Mostrar maior nota\n");
+        printf("5 - Mostrar menor nota\n");
+        printf("6 - Mostrar quantidade de aprovados\n");
+        printf("7 - Mostrar quantidade de reprovados\n");
+        printf("8 - Mostrar notas acima da media\n");
+        printf("0 - Sair\n");
+        printf("Escolha uma opcao: ");
         scanf("%d", &opcao);
 
-        switch ( opcao ){
-            // O case 1 é para cadastrar as notas dos alunos
+        switch (opcao) {
+
             case 1:
-                if ( quantidade < 10 ){
-                    printf("Digite a nota: \n");
-                    scanf("%f", &notas[ quantidade ]);
+                if (quantidade < 10) {
+                    printf("Digite a nota do aluno: ");
+                    scanf("%d", &notas[quantidade]);
 
-                    quantidade++; // ++ Aumenta a quantidade em 1
+                    quantidade++;
 
+                    printf("Nota cadastrada com sucesso!\n");
                 } else {
                     printf("Limite de notas atingido.\n");
                 }
+            break;
 
-                if ( alunos[ quantidade ] == 0 ){
-                    printf("Aluno cadastrado com sucesso!\n");
-                }
-
-                break; 
-            // Fim do primeiro case
-            
-            // O case 2 é para listar as notas dos alunos
             case 2:
-                listarNotas( notas, quantidade ); // Chama a função listarNotas para exibir as notas cadastradas
+                mostrarNotas(notas, quantidade);
             break;
-            // Fim do segundo case
 
-            // O case 3 é para calcular a média das notas dos alunos
             case 3:
-                printf("Média das notas: %.2f\n", calculaMedia( notas, quantidade ));
+                if (quantidade > 0) {
+                    printf("Media da turma: %.2f\n", fazerMedia(notas, quantidade));
+                } else {
+                    printf("Nenhuma nota cadastrada.\n");
+                }
             break;
-            // Fim do terceiro case
+
+            case 4:
+                maiorNota(notas, quantidade);
+            break;
+
+            case 5:
+                menorNota(notas, quantidade);
+            break;
+
+            case 6:
+                totalAprovados(notas, quantidade);
+            break;
+
+            case 7:
+                totalReprovados(notas, quantidade);
+            break;
+
+            case 8:
+                notasAcimaDaMedia(notas, quantidade);
+            break;
+
+            case 0:
+                printf("Encerrando o programa...\n");
+            break;
+
+            default:
+                printf("Opcao invalida.\n");
+            break;
         }
 
-    } while ( opcao != 0 ); // O loop continua até que o usuário escolha a opção 0 para sair
-    {
-        return printf("Saindo do sistema...\n"); // Mensagem de saída do sistema
+    } while (opcao != 0);
+
+    return 0;
+}
+
+void mostrarNotas(int notas[], int quantidade) {
+    if (quantidade == 0) {
+        printf("Nenhuma nota cadastrada.\n");
+    } else {
+        for (int i = 0; i < quantidade; i++) {
+            printf("Nota %d: %d\n", i + 1, notas[i]);
+        }
     }
 }
-// Final das chaves do main
 
-// Parte do modulos
-void listarNotas( float notas[], int quantidade ){
-    for ( int i = 0; i < quantidade; i++ ){
-        printf("%.1f\n", notas[ i ] );
+float fazerMedia(int notas[], int quantidade) {
+    int soma = 0;
+
+    for (int i = 0; i < quantidade; i++) {
+        soma += notas[i];
+    }
+
+    return (float)soma / quantidade;
+}
+
+void maiorNota(int notas[], int quantidade) {
+    if (quantidade == 0) {
+        printf("Nenhuma nota cadastrada.\n");
+    } else {
+        int maior = notas[0];
+
+        for (int i = 1; i < quantidade; i++) {
+            if (notas[i] > maior) {
+                maior = notas[i];
+            }
+        }
+
+        printf("Maior nota: %d\n", maior);
     }
 }
 
-float calculaMedia( float notas[], int quantidade ){
-    float soma = 0;
+void menorNota(int notas[], int quantidade) {
+    if (quantidade == 0) {
+        printf("Nenhuma nota cadastrada.\n");
+    } else {
+        int menor = notas[0];
 
-    for ( int i = 0; i < quantidade; i++){
-        soma += notas[ i ];
-    } 
+        for (int i = 1; i < quantidade; i++) {
+            if (notas[i] < menor) {
+                menor = notas[i];
+            }
+        }
 
-    return soma / quantidade;
+        printf("Menor nota: %d\n", menor);
+    }
 }
+
+void totalAprovados(int notas[], int quantidade) {
+    int aprovados = 0;
+
+    for (int i = 0; i < quantidade; i++) {
+        if (notas[i] >= 6) {
+            aprovados++;
+        }
+    }
+
+    printf("Quantidade de aprovados: %d\n", aprovados);
+}
+
+void totalReprovados(int notas[], int quantidade) {
+    int reprovados = 0;
+
+    for (int i = 0; i < quantidade; i++) {
+        if (notas[i] < 6) {
+            reprovados++;
+        }
+    }
+
+    printf("Quantidade de reprovados: %d\n", reprovados);
+}
+
+void notasAcimaDaMedia(int notas[], int quantidade) {
+    if (quantidade == 0) {
+        printf("Nenhuma nota cadastrada.\n");
+    } else {
+        float media = fazerMedia(notas, quantidade);
+
+        printf("Notas acima da media:\n");
+
+        for (int i = 0; i < quantidade; i++) {
+            if (notas[i] > media) {
+                printf("%d\n", notas[i]);
+            }
+        }
+    }
+}
+
